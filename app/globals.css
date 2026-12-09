@@ -164,3 +164,28 @@ body {
 .company-slider {
   animation: company-scroll 70s linear infinite;
 }
+
+
+/* vision and value */
+
+@keyframes visionFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.vision-value-enter {
+  animation: visionFadeUp 700ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vision-value-enter {
+    animation: none;
+  }
+}

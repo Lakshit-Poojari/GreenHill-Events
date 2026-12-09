@@ -241,7 +241,7 @@ const page = () => {
                         {service.title}
                       </h3>
 
-                      <p className="text-justify font-['Poppins'] flex-1">
+                      <p className="text-justify font-['Poppins'] text-gray-300/90 flex-1">
                         {service.description}
                       </p>
 
