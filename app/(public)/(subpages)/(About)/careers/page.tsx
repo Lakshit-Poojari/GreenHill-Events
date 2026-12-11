@@ -22,7 +22,7 @@ const page = () => {
           {/* Careers Content */}
           <div className="relative text-justify font-['Old_Standard_TT'] text-[20.4px] italic leading-relaxed text-[#C9AC8C]">
             {/* Decorative Accent */}
-            <div className="mb-6 h-[2px] w-16 rounded-full bg-[#C9AC8C]/70" />
+            <div className="mb-6 h-0.5 w-16 rounded-full bg-[#C9AC8C]/70" />
 
             <p className="pb-3">
               As a rapidly growing business we are constantly in search of new
@@ -72,7 +72,7 @@ const page = () => {
               <div
                 className="
           absolute inset-x-2 top-2 z-20
-          h-[2px] origin-left scale-x-0
+          h-0.5 origin-left scale-x-0
           rounded-full bg-[#C9AC8C]
           transition-transform duration-500
           group-hover:scale-x-100
@@ -98,7 +98,7 @@ const page = () => {
                 <div
                   className="
             pointer-events-none absolute inset-0
-            bg-gradient-to-t from-black/15
+            bg-linear-to-t from-black/15
             via-transparent to-transparent
             transition-opacity duration-500
             group-hover:opacity-0
