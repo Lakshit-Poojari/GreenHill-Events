@@ -87,7 +87,7 @@ const page = () => {
               {/* Animated Top Accent */}
               <div
                 className="
-          absolute inset-x-2 top-2 z-20
+          absolute inset-x-2 top-0 z-20
           h-0.5 origin-left scale-x-0
           rounded-full bg-[#C9AC8C]
           transition-transform duration-500
