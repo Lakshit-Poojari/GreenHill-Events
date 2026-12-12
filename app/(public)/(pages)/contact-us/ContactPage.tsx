@@ -22,72 +22,129 @@ const Page = () => {
           </p>
         </div>
 
+        <div className="mt-20">
+          {/* Section Heading */}
+          <p className="my-5 text-[1.25rem] tracking-[6px] text-[#C9AC8C]">
+            OFFICE CONTACT
+          </p>
 
-          <div className="mt-20">
-            <p className="my-5 text-[1.25rem] tracking-[6px] text-[#C9AC8C]">
-              OFFICE CONTACT
-            </p>
+        
 
-            <p className="mb-1.5">
-              Phone /{" "}
-              <a
-                href="tel:+441483497213"
-                className="font-bold underline hover:text-[#C9AC8C]"
-              >
-                +44 (0)1483 497213
-              </a>
-            </p>
-
-            <p className="mb-1.5">
-              Mobile /{" "}
-              <a
-                href="tel:+447595219612"
-                className="font-bold underline hover:text-[#C9AC8C]"
-              >
-                +44 (0)7595 219612
-              </a>
-            </p>
-
-            <p className="mb-1.5">
-              EMAIL /{" "}
-              <a
-                  href="https://mail.google.com/mail/?view=cm&fs=1&to=hello@simongreenhill.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-block break-all text-white transition-colors duration-300 hover:text-[#C9AC8C]"
-              >
-                hello@simongreenhill.com
-              </a>{" "}
-              /{" "}
-              <a
-                  href="https://mail.google.com/mail/?view=cm&fs=1&to=simon@simongreenhill.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-block break-all text-white transition-colors duration-300 hover:text-[#C9AC8C]"
-              >
-                simon@simongreenhill.com
-              </a>
-            </p>
-
-            <p className="mb-1.5">
-              IN PERSON / <span className="font-bold">London</span>
-            </p>
-
-            <p>
-              Complete our contact us form and we will aim to get back to you.
-            </p>
-
-            <button
-              onClick={() => setOpen(true)}
-              className="mt-12 mb-5 text-[1.25rem] border border-[#C9AC8C] rounded-4xl px-10 py-3 text-[#C9AC8C]
-              animate-[shake-horizontal_3.5s_cubic-bezier(.455,.03,.515,.955)_infinite_both]
-              hover:bg-[#C9AC8C] hover:text-black transition duration-300"
+          {/* Phone */}
+          <p className="mb-1.5">
+            Phone /{" "}
+            <a
+              href="tel:+441483497213"
+              className="
+        font-bold underline decoration-[#C9AC8C]/50
+        underline-offset-4
+        transition-all duration-300
+        hover:text-[#C9AC8C]
+        hover:decoration-[#C9AC8C]
+      "
             >
-              CONTACT US NOW
-            </button>
-          </div>
+              +44 (0)1483 497213
+            </a>
+          </p>
+
+          {/* Mobile */}
+          <p className="mb-1.5">
+            Mobile /{" "}
+            <a
+              href="tel:+447595219612"
+              className="
+        font-bold underline decoration-[#C9AC8C]/50
+        underline-offset-4
+        transition-all duration-300
+        hover:text-[#C9AC8C]
+        hover:decoration-[#C9AC8C]
+      "
+            >
+              +44 (0)7595 219612
+            </a>
+          </p>
+
+          {/* Email */}
+          <p className="mb-1.5">
+            EMAIL /{" "}
+            <a
+              href="https://mail.google.com/mail/?view=cm&fs=1&to=hello@simongreenhill.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="
+        inline-block break-all text-white
+        decoration-[#C9AC8C] underline-offset-4
+        transition-colors duration-300
+        hover:text-[#C9AC8C] hover:underline
+      "
+            >
+              hello@simongreenhill.com
+            </a>{" "}
+            /{" "}
+            <a
+              href="https://mail.google.com/mail/?view=cm&fs=1&to=simon@simongreenhill.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="
+        inline-block break-all text-white
+        decoration-[#C9AC8C] underline-offset-4
+        transition-colors duration-300
+        hover:text-[#C9AC8C] hover:underline
+      "
+            >
+              simon@simongreenhill.com
+            </a>
+          </p>
+
+          {/* Location */}
+          <p className="mb-1.5">
+            IN PERSON / <span className="font-bold">London</span>
+          </p>
+
+          {/* Description */}
+          <p>
+            Complete our contact us form and we will aim to get back to you.
+          </p>
+
+          {/* Contact Button */}
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            className="
+      group relative isolate
+      mt-12 mb-5 overflow-hidden
+      rounded-4xl border border-[#C9AC8C]
+      px-10 py-3 text-[1.25rem]
+      text-[#C9AC8C]
+      transition-all duration-500 ease-out
+      hover:-translate-y-1
+      hover:text-black
+      hover:shadow-[0_8px_30px_rgba(201,172,140,0.25)]
+      focus-visible:outline-2
+      focus-visible:outline-offset-4
+      focus-visible:outline-[#C9AC8C]
+      focus-visible:text-black
+      motion-reduce:transition-none
+      motion-reduce:hover:translate-y-0
+    "
+          >
+            {/* Animated Background Fill */}
+            <span
+              aria-hidden="true"
+              className="
+        absolute inset-0 -z-10
+        origin-left scale-x-0
+        bg-[#C9AC8C]
+        transition-transform duration-500 ease-out
+        group-hover:scale-x-100
+        group-focus-visible:scale-x-100
+        motion-reduce:transition-none
+      "
+            />
+            CONTACT US NOW
+          </button>
         </div>
-      
+      </div>
 
       {/* Modal */}
       <ContactModal open={open} onClose={() => setOpen(false)} />
