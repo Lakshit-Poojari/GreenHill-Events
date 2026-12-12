@@ -11,6 +11,7 @@ import {
   Mail,
   Menu,
   X,
+  Globe,
 } from "lucide-react";
 import { useState } from "react";
 
@@ -45,6 +46,11 @@ const links = [
     href: "/controlpanel/users",
     icon: Users,
   },
+  {
+    name: "Website",
+    href: "/",
+    icon: Globe,
+  },
 ];
 
 export default function Sidebar() {
@@ -75,7 +81,11 @@ export default function Sidebar() {
         <nav className="flex-1 space-y-2 p-4">
           {links.map((link) => {
             const Icon = link.icon;
-            const active = pathname.startsWith(link.href);
+            const active =
+              link.href === "/"
+                ? pathname === "/"
+                : pathname === link.href ||
+                  pathname.startsWith(`${link.href}/`);
 
             return (
               <Link
@@ -115,7 +125,6 @@ export default function Sidebar() {
 
                 <p className="text-sm text-gray-400">Admin Panel</p>
               </div>
-
             </div>
 
             {/* Navigation */}
