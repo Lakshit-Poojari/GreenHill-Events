@@ -21,14 +21,33 @@ const page = () => {
         font-['Old_Standard_TT']"
       >
         <SectionHeading title="Sporting & Festivals" />
+
         <div className="pt-7 mt-4">
-          <p>
-            We provide high-quality bars to a multitude of events, including
-            festivals, concerts, stadiums and sporting venues. We have worked
-            with venues and events such as Saracens Rugby, Twickenham, London
-            Stadium, Kia Oval, Winter wonderland Hyde Park.
-          </p>
+          <div className="group relative">
+            {/* Decorative Accent */}
+            <div
+              className="
+        mb-5 h-0.5 w-16 rounded-full
+        bg-[#C9AC8C]/70
+        transition-all duration-500 ease-out
+        group-hover:w-24
+        group-hover:bg-[#C9AC8C]
+        motion-reduce:transition-none
+      "
+            />
+
+            <p className="text-[#E5DED6] leading-relaxed">
+              We provide high-quality bars to a multitude of events, including
+              festivals, concerts, stadiums and sporting venues. We have worked
+              with venues and events such as{" "}
+              <span className="text-[#C9AC8C]">
+                Saracens Rugby, Twickenham, London Stadium, Kia Oval, Winter
+                wonderland Hyde Park.
+              </span>
+            </p>
+          </div>
         </div>
+
         <div className="flex justify-center">
           <Link href="/contact-us">
             <button
