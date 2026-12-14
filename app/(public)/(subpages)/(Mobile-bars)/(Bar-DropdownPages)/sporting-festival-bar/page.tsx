@@ -21,7 +21,7 @@ const page = () => {
         font-['Old_Standard_TT']"
       >
         <SectionHeading title="Sporting & Festivals" />
-        <div>
+        <div className="pt-7">
           <p>
             We provide high-quality bars to a multitude of events, including
             festivals, concerts, stadiums and sporting venues. We have worked
