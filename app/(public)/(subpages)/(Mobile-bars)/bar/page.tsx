@@ -128,15 +128,36 @@ const page = () => {
 
   return (
     <>
-      <div className="mx-4 pt-26 sm:mx-6 md:mx-10 lg:mx-16 xl:mx-16.25 text-[#C9AC8C]">
+      <div className="mx-4 pt-26 sm:mx-6 md:mx-10 lg:mx-16 xl:mx-16.25 ">
         <SectionHeading title="Bar" />
-        <div className=" text-[20.4px] items-start italic text-justify space-y-1.5 my-6 py-3 font-['Old_Standard_TT']">
-          <div>
-            <p className="pb-3">
+
+        <div className="items-start space-y-1.5 my-6 py-3 font-['Old_Standard_TT'] text-[20.4px] italic text-justify leading-relaxed">
+          {/* Opening Statement */}
+          <div className="group relative">
+            <p
+              className="
+        pb-3
+        tracking-wide
+       text-[#C9AC8C]
+      "
+            >
               WE ASPIRE TO DELIVER A TRULY UNIQUE AND MEMORABLE EXPERIENCE FROM
               START TO FINISH.
             </p>
+
+            {/* Decorative Accent */}
+            <div
+              className="
+        mb-6 h-0.5 w-16 rounded-full
+        bg-[#C9AC8C]/70
+        transition-all duration-500 ease-out
+        group-hover:w-24
+        group-hover:bg-[#C9AC8C]
+      "
+            />
           </div>
+
+          {/* Main Content */}
           <div>
             <p className="pb-3">
               While the market already offered a range of horse box bars, the
@@ -145,6 +166,7 @@ const page = () => {
               a range of entertainment acts or the option to organise the whole
               event for you.
             </p>
+
             <p className="pb-3">
               Simon Greenhill owner of The Greenhill Bar and entertainment has
               always had a passion for good alcohol and music. With a passion to
@@ -153,20 +175,68 @@ const page = () => {
               conversations and smiles and a beautifully presented bar with
               excellent entertainment.
             </p>
+
             <p className="pb-3">
               We operate a clear pricing tariff with no extra hidden charges.
               The Booking fee covers the cost of setting up the bar and two
               trained members of staff per event.
             </p>
+
             <p className="pb-3">
               Depending on the size of the event and bar package, there might be
               a minimum spend deposit required.
             </p>
-            <div>
-              <p>Why we do it</p>
-              <ol className="list-decimal ml-4">
+
+            {/* Why We Do It */}
+            <div
+              className="
+        group relative isolate mt-6
+        overflow-hidden rounded-xl
+        bg-[#C9AC8C]/5
+        ring-1 ring-inset ring-[#C9AC8C]/20
+        px-6 py-5
+        transition-all duration-500 ease-out
+        hover:ring-[#C9AC8C]/50
+        hover:shadow-[0_8px_30px_rgba(201,172,140,0.08)]
+      "
+            >
+              {/* Animated Top Accent */}
+              <div
+                className="
+          pointer-events-none absolute inset-x-0 top-0
+          h-0.5 origin-left scale-x-0
+          bg-[#C9AC8C]
+          transition-transform duration-500 ease-out
+          group-hover:scale-x-100
+          motion-reduce:transition-none
+        "
+              />
+
+              {/* Subtle Background Gradient */}
+              <div
+                className="
+          pointer-events-none absolute inset-0 -z-10
+          bg-linear-to-br from-[#C9AC8C]/5
+          via-transparent to-transparent
+        "
+              />
+
+              <p className="mb-3 tracking-wide text-[#C9AC8C]">Why we do it</p>
+
+              <div
+                className="
+          mb-4 h-px w-12 bg-[#C9AC8C]/50
+          transition-all duration-500
+          group-hover:w-20
+          group-hover:bg-[#C9AC8C]
+        "
+              />
+
+              <ol className="ml-4 list-decimal space-y-2 marker:text-[#C9AC8C]">
                 <li>Making memories with family and friend</li>
+
                 <li>Crafting incredible experiences for people</li>
+
                 <li>
                   Showing others what the arts and entertainment industry has to
                   offer
@@ -175,6 +245,7 @@ const page = () => {
             </div>
           </div>
         </div>
+
         {/* Slider */}
         <section className="relative flex items-center mt-12 overflow-hidden">
           {/* Previous Button */}
