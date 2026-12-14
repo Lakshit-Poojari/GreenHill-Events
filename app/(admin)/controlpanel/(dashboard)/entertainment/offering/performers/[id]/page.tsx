@@ -110,15 +110,17 @@ const Page = () => {
               Performer Image
             </h3>
 
-            <img
-              src={
-                offering.image_path.startsWith("http")
-                  ? offering.image_path
-                  : `/api/uploads/${offering.image_path}`
-              }
-              alt={offering.performer_name}
-              className="h-72 w-full rounded-lg border border-gray-700 object-cover"
-            />
+            <div className="group overflow-hidden rounded-lg border border-#C9AC8C-700 shadow-lg shadow-black/30 transition-all duration-300 hover:shadow-xl hover:shadow-[#C9AC8C]/50">
+              <img
+                src={
+                  offering.image_path.startsWith("http")
+                    ? offering.image_path
+                    : `/api/uploads/${offering.image_path}`
+                }
+                alt={offering.performer_name}
+                className="h-72 w-full object-cover transition-transform duration-500 ease-in-out motion-safe:group-hover:scale-105"
+              />
+            </div>
           </div>
 
           {/* Information */}

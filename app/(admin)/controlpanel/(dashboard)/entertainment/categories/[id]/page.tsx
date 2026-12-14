@@ -188,7 +188,7 @@ const Page = () => {
                   aria-hidden="true"
                   className="
             absolute inset-x-0 top-0 z-10
-            h-[2px] origin-left scale-x-0
+            h-0.5 origin-left scale-x-0
             bg-[#C9AC8C]
             transition-transform duration-500
             group-hover:scale-x-100
