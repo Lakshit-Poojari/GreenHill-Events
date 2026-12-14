@@ -22,7 +22,7 @@ const page = () => {
       >
         <SectionHeading title="Standard Bar" />
 
-        <div className="text-[#E5DED6] pt-7 leading-relaxed">
+        <div className="text-[#E5DED6] pt-7 mt-4 leading-relaxed">
           {/* Cash Bar Description */}
           <div>
             <p>

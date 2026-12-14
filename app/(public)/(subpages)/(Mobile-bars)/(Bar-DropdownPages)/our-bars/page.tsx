@@ -18,7 +18,7 @@ const page = () => {
     <>
       <div className="mx-4 pt-26 sm:mx-6 md:mx-10 lg:mx-16 xl:mx-16.25 text-[#C9AC8C]">
         <SectionHeading title="Our Bars" />
-        <div className="text-[20.4px] items-start italic text-justify space-y-1.5 my-6 py-3 font-['Old_Standard_TT']">
+        <div className="text-[20.4px] items-start italic text-justify space-y-1.5 pt-7 mt-4 font-['Old_Standard_TT']">
           <p className="pb-3">
             After deciding that horse box bars would be the right fit in 2018
             Simon went on a mission to find the first of many. The fleet started
@@ -68,7 +68,7 @@ const page = () => {
         <div className="flex justify-center">
           <Link href="/contact-us">
             <button
-              className="mb-5 text-[1.25rem] border border-[#C9AC8C] rounded-4xl px-10 py-3
+              className="mb-5 text-[1.25rem] border border-[#C9AC8C] rounded-4xl px-10 py-3 mt-5
                             text-[#C9AC8C] animate-[shake-horizontal_3.5s_cubic-bezier(.455,.03,.515,.955)_infinite_both]
                             hover:bg-[#C9AC8C] hover:text-black transition duration-300"
             >

@@ -21,7 +21,7 @@ const page = () => {
       >
         <SectionHeading title="Complimentary Bar" />
 
-        <div className="text-[#E5DED6] pt-7 leading-relaxed">
+        <div className="text-[#E5DED6] pt-7 mt-4 leading-relaxed">
           {/* Introduction */}
           <p className="mb-3 tracking-wide text-[#C9AC8C]">
             Treat your guests to a free bar. We can do this in 4 ways:
