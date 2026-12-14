@@ -102,55 +102,99 @@ const Page = () => {
       {/* Details */}
       <div className="rounded-xl border border-gray-700 bg-[#181616] p-6">
         <div className="grid gap-6 md:grid-cols-2">
-          <div>
+          {/* Category Name */}
+          <div className="group rounded-xl border border-[#C9AC8C]/15 bg-[#C9AC8C]/3 p-4 transition-all duration-300 hover:border-[#C9AC8C]/40">
             <p className="mb-2 text-sm text-gray-400">Category Name</p>
-            <p className="text-white">{category.category_name}</p>
+            <p className="font-medium text-white">{category.category_name}</p>
           </div>
 
+          {/* Menu Name */}
           {category.has_details && (
-            <div>
+            <div className="group rounded-xl border border-[#C9AC8C]/15 bg-[#C9AC8C]/3 p-4 transition-all duration-300 hover:border-[#C9AC8C]/40">
               <p className="mb-2 text-sm text-gray-400">Menu Name</p>
-              <p className="text-white">{category.menu_name}</p>
+              <p className="font-medium text-white">{category.menu_name}</p>
             </div>
           )}
 
-          <div>
+          {/* Slug */}
+          <div className="rounded-xl border border-[#C9AC8C]/15 bg-[#C9AC8C]/3 p-4 transition-all duration-300 hover:border-[#C9AC8C]/40">
             <p className="mb-2 text-sm text-gray-400">Slug</p>
-            <p className="text-white">{category.slug}</p>
+            <p className="break-all font-mono text-[#C9AC8C]">
+              {category.slug}
+            </p>
           </div>
 
-          <div>
+          {/* Status */}
+          <div className="rounded-xl border border-[#C9AC8C]/15 bg-[#C9AC8C]/3 p-4 transition-all duration-300 hover:border-[#C9AC8C]/40">
             <p className="mb-2 text-sm text-gray-400">Status</p>
 
             <span
-              className={`rounded-full px-3 py-1 text-xs font-semibold ${
+              className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold ${
                 category.status === "ACTIVE"
                   ? "border-green-700/50 bg-green-500/10 text-green-400"
                   : "border-red-700/50 bg-red-500/10 text-red-400"
               }`}
             >
+              <span
+                className={`h-1.5 w-1.5 rounded-full ${
+                  category.status === "ACTIVE" ? "bg-green-400" : "bg-red-400"
+                }`}
+              />
+
               {category.status}
             </span>
           </div>
-          <div>
+
+          {/* Has Details Page */}
+          <div className="rounded-xl border border-[#C9AC8C]/15 bg-[#C9AC8C]/3 p-4 transition-all duration-300 hover:border-[#C9AC8C]/40">
             <p className="mb-2 text-sm text-gray-400">Has Details Page</p>
 
             <span
-              className={`rounded-full px-3 py-1 text-xs font-semibold ${
+              className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold ${
                 category.has_details
                   ? "border-green-700/50 bg-green-500/10 text-green-400"
                   : "border-red-700/50 bg-red-500/10 text-red-400"
               }`}
             >
+              <span
+                className={`h-1.5 w-1.5 rounded-full ${
+                  category.has_details ? "bg-green-400" : "bg-red-400"
+                }`}
+              />
+
               {category.has_details ? "Yes" : "No"}
             </span>
           </div>
 
-          <div className="md:col-span-2">
+          {/* Category Image */}
+          <div className="rounded-xl border border-[#C9AC8C]/15 bg-[#C9AC8C]/3 p-4 md:col-span-2">
             <p className="mb-2 text-sm text-gray-400">Image</p>
 
+            <div className="mb-4 h-px w-12 bg-[#C9AC8C]/50" />
+
             {category.image ? (
-              <div className="relative h-64 w-full max-w-md">
+              <div
+                className="
+          group relative h-64 w-full max-w-md
+          overflow-hidden rounded-lg
+          ring-1 ring-[#C9AC8C]/30
+          transition-all duration-500
+          hover:ring-[#C9AC8C]/70
+          hover:shadow-[0_8px_25px_rgba(201,172,140,0.12)]
+        "
+              >
+                {/* Animated Top Accent */}
+                <div
+                  aria-hidden="true"
+                  className="
+            absolute inset-x-0 top-0 z-10
+            h-[2px] origin-left scale-x-0
+            bg-[#C9AC8C]
+            transition-transform duration-500
+            group-hover:scale-x-100
+          "
+                />
+
                 <Image
                   src={
                     category.image?.startsWith("http")
@@ -159,50 +203,91 @@ const Page = () => {
                   }
                   alt={category.category_name}
                   fill
-                  className="rounded-lg border border-gray-700 object-cover"
+                  className="
+            rounded-lg object-cover
+            transition-transform duration-700 ease-out
+            group-hover:scale-105
+            motion-reduce:transform-none
+          "
                 />
               </div>
             ) : (
-              <div className="flex h-64 w-full max-w-md items-center justify-center rounded-lg border border-dashed border-gray-700 text-gray-500">
+              <div
+                className="
+          flex h-64 w-full max-w-md
+          items-center justify-center
+          rounded-lg border border-dashed
+          border-[#C9AC8C]/25
+          bg-[#C9AC8C]/3 text-gray-500
+        "
+              >
                 No Image Available
               </div>
             )}
           </div>
 
-          <div className="md:col-span-2">
+          {/* Description */}
+          <div
+            className="
+      rounded-xl border border-[#C9AC8C]/15
+      bg-[#C9AC8C]/3 p-4
+      transition-all duration-300
+      hover:border-[#C9AC8C]/40
+      md:col-span-2
+    "
+          >
             <p className="mb-2 text-sm text-gray-400">Description</p>
 
-            <p className="text-white">{category.description}</p>
+            <div className="mb-4 h-px w-12 bg-[#C9AC8C]/50" />
+
+            <p className="leading-relaxed text-[#E5DED6]">
+              {category.description}
+            </p>
           </div>
 
+          {/* Long Description */}
           {category.has_details && (
-            <div className="md:col-span-2">
+            <div
+              className="
+        rounded-xl border border-[#C9AC8C]/15
+        bg-[#C9AC8C]/3 p-4
+        transition-all duration-300
+        hover:border-[#C9AC8C]/40
+        md:col-span-2
+      "
+            >
               <p className="mb-2 text-sm text-gray-400">Long Description</p>
 
-              <p className="whitespace-pre-line text-white">
+              <div className="mb-4 h-px w-12 bg-[#C9AC8C]/50" />
+
+              <p className="whitespace-pre-line leading-relaxed text-[#E5DED6]">
                 {category.long_description}
               </p>
             </div>
           )}
 
-          <div>
+          {/* Created By */}
+          <div className="rounded-xl border border-[#C9AC8C]/15 bg-[#C9AC8C]/3 p-4 transition-all duration-300 hover:border-[#C9AC8C]/40">
             <p className="mb-2 text-sm text-gray-400">Created By</p>
             <p className="text-white">{category.created_by ?? "-"}</p>
           </div>
 
-          <div>
+          {/* Created At */}
+          <div className="rounded-xl border border-[#C9AC8C]/15 bg-[#C9AC8C]/3 p-4 transition-all duration-300 hover:border-[#C9AC8C]/40">
             <p className="mb-2 text-sm text-gray-400">Created At</p>
             <p className="text-white">
               {new Date(category.created_at).toLocaleString()}
             </p>
           </div>
 
-          <div>
+          {/* Updated By */}
+          <div className="rounded-xl border border-[#C9AC8C]/15 bg-[#C9AC8C]/3 p-4 transition-all duration-300 hover:border-[#C9AC8C]/40">
             <p className="mb-2 text-sm text-gray-400">Updated By</p>
             <p className="text-white">{category.updated_by ?? "-"}</p>
           </div>
 
-          <div>
+          {/* Updated At */}
+          <div className="rounded-xl border border-[#C9AC8C]/15 bg-[#C9AC8C]/3 p-4 transition-all duration-300 hover:border-[#C9AC8C]/40">
             <p className="mb-2 text-sm text-gray-400">Updated At</p>
             <p className="text-white">
               {category.updated_at
