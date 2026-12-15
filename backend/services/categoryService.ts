@@ -14,6 +14,8 @@ import {
   CreateCategoryType,
   UpdateCategoryType,
 } from "../types/categoryType";
+import { cacheLife, cacheTag, revalidateTag } from "next/cache";
+import { getPublicCategoryModel } from "../models/categoryModel";
 
 export async function createCategoryService(category: CreateCategoryType) {
   try {
@@ -63,6 +65,8 @@ export async function createCategoryService(category: CreateCategoryType) {
       slug,
       image: imagePath as any,
     });
+
+    revalidateTag("public-categories", { expire: 0 });
 
     return result;
   } catch (error) {
@@ -125,6 +129,8 @@ export async function updateCategoryService(
       updatedBy,
     );
 
+    revalidateTag("public-categories", { expire: 0 });
+
     // Delete old image only after database update succeeds
     if (category.image instanceof File && category.image.size > 0 && oldImage) {
       await deleteImage(oldImage);
@@ -143,6 +149,31 @@ export async function getAllCategoryService() {
     return result;
   } catch (error) {
     console.error("Get All Category Service Error", error);
+    throw error;
+  }
+}
+
+export async function getPublicCategoryService() {
+  "use cache";
+
+  cacheLife("hours");
+  cacheTag("public-categories");
+
+  try {
+    const result = await getPublicCategoryModel();
+
+    return result.map((category) => ({
+      id: category.id,
+      category_name: category.category_name,
+      menu_name: category.menu_name,
+      slug: category.slug,
+      image: category.image,
+      description: category.description,
+      has_details: category.has_details,
+      status: category.status,
+    }));
+  } catch (error) {
+    console.error("Get Public Category Service Error:", error);
     throw error;
   }
 }
@@ -168,6 +199,8 @@ export async function deleteCategoryService(id: number) {
     const imagePath = existingCategory[0].image;
 
     const result = await deleteCategoryModel(id);
+
+    revalidateTag("public-categories", { expire: 0 });
 
     // Delete image after database record is deleted
     if (imagePath) {
@@ -203,7 +236,11 @@ export async function updateCategoryStatusService(
       throw new Error("Category not found");
     }
 
-    return await updateCategoryStatusModel(id, status);
+    const result = await updateCategoryStatusModel(id, status);
+
+    revalidateTag("public-categories", { expire: 0 });
+
+    return result;
   } catch (error) {
     console.error("Update Category Status Service Error:", error);
     throw error;

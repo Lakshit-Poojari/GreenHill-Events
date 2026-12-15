@@ -18,20 +18,21 @@ const EntertaimentEvents = () => {
     const fetchCategories = async () => {
       try {
         setLoading(true);
-        const res = await fetch("/api/categories");
+        const res = await fetch("/api/categories/public");
+        if (!res.ok) {
+          throw new Error("Failed to fetch categories");
+        }
         const data = await res.json();
 
         if (data.success) {
-          const categoryCards = data.category
-            .filter((item: any) => item.status === "ACTIVE")
-            .map((item: any) => ({
-              id: item.id,
-              title: item.category_name,
-              image: item.image,
-              text: item.description,
-              slug: item.slug,
-              has_details: item.has_details,
-            }));
+          const categoryCards = data.category.map((item: any) => ({
+            id: item.id,
+            title: item.category_name,
+            image: item.image,
+            text: item.description,
+            slug: item.slug,
+            has_details: item.has_details,
+          }));
 
           setCards(categoryCards);
         }

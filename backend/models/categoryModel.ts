@@ -60,6 +60,31 @@ export async function getAllCategoryModel() {
   }
 }
 
+
+export async function getPublicCategoryModel() {
+  try {
+
+    const [result] = await db.query<CategoryRow[]>(`
+      SELECT
+        id,
+        category_name,
+        menu_name,
+        slug,
+        image,
+        description,
+        has_details,
+        status
+      FROM categories
+      WHERE status = 'ACTIVE'
+    `);
+
+    return result;
+  } catch (error) {
+    console.error("Get Public Category Model Error:", error);
+    throw error;
+  }
+}
+
 export async function getSingleCategoryModel(id: number) {
   try {
     const [row] = await db.query<RowDataPacket[]>(

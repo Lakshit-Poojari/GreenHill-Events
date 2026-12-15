@@ -5,13 +5,14 @@ import {
   getCategoryBySlugService,
   getSingleCategoryService,
   updateCategoryService,
-  updateCategoryStatusService,
+  updateCategoryStatusService, getPublicCategoryService,
 } from "../services/categoryService";
 import {
   CategoryStatus,
   CreateCategoryType,
   UpdateCategoryType,
 } from "../types/categoryType";
+
 
 export async function createCategoryController(category: CreateCategoryType) {
   try {
@@ -46,6 +47,15 @@ export async function getAllCategoryController() {
     return result;
   } catch (error) {
     console.error("Get All Category Controller Error", error);
+    throw error;
+  }
+}
+
+export async function getPublicCategoryController() {
+  try {
+    return await getPublicCategoryService();
+  } catch (error) {
+    console.error("Get Public Category Controller Error:", error);
     throw error;
   }
 }
