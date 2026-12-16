@@ -80,7 +80,7 @@ export async function getCaseStudyBySlugService(slug: string) {
 }
 
 export async function getHomeCaseStudiesService() {
-  "use cache";
+  "use cache: remote";
 
   cacheLife("hours");
   cacheTag("home-case-studies");
@@ -115,7 +115,7 @@ export async function getBlogCaseStudiesService() {
 }
 
 export async function getCaseStudyService() {
-  "use cache";
+  "use cache: remote";
 
   cacheLife("hours");
   cacheTag("public-case-studies");

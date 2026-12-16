@@ -90,7 +90,7 @@ export async function getAllCategoryService() {
 
 // this getPublic is for public page
 export async function getPublicCategoryService() {
-  "use cache";
+  "use cache: remote";
 
   cacheLife("hours");
   cacheTag("public-categories");
