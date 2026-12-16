@@ -188,6 +188,8 @@ export async function getCaseStudiesBySlug(slug: string) {
 
 export async function getHomeCaseStudiesModel() {
   try {
+    // console.log("[MODEL] Starting database query");
+
     const [rows] = await db.query<CaseStudyRow[]>(
       `SELECT
           cs.id,
@@ -218,6 +220,9 @@ export async function getHomeCaseStudiesModel() {
           creator.full_name
       ORDER BY cs.created_at DESC;`,
     );
+
+    // console.log("[MODEL] Database query successful");
+    // console.log("[MODEL] Total records:", rows.length);
 
     return rows;
   } catch (error) {

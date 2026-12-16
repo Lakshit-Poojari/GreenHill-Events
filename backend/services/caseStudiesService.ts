@@ -16,6 +16,7 @@ import {
   UpdateCaseStudy,
   UpdateCaseStudyDB,
 } from "../types/caseStudies";
+import { cacheLife, cacheTag, revalidateTag, } from "next/cache";
 
 export async function createCaseStudiesService(caseStudies: CreateCaseStudy) {
   try {
@@ -57,6 +58,8 @@ export async function createCaseStudiesService(caseStudies: CreateCaseStudy) {
       slug,
       image: imagePath,
     });
+
+    revalidateTag("home-case-studies", { expire: 0 });
 
     return result;
   } catch (error) {
@@ -133,6 +136,8 @@ export async function updateCaseStudiesService(
 
     const result = await updateCaseStudyModel(id, data);
 
+    revalidateTag("home-case-studies", { expire: 0 });
+
     // Delete old image after database update succeeds
     if (
       caseStudies.image instanceof File &&
@@ -182,6 +187,8 @@ export async function deleteCaseStudiesService(id: number) {
 
     const result = await deleteCaseStudyModel(id);
 
+    revalidateTag("home-case-studies", { expire: 0 });
+
     // Delete image after database record is deleted
     if (imagePath) {
       await deleteImage(imagePath);
@@ -205,8 +212,21 @@ export async function getCaseStudyBySlugService(slug: string) {
 }
 
 export async function getHomeCaseStudiesService() {
+
+  "use cache";
+
+  cacheLife("hours");
+  cacheTag("home-case-studies");
+
   try {
+    // console.log("[DB] Fetching home case studies");
+    // console.log("[SERVICE] Execution started");
+
     const caseStudies = await getHomeCaseStudiesModel();
+
+    // console.log("[SERVICE] Database query completed");
+    // console.log("[SERVICE] Total records:", caseStudies.length);
+    // console.log("[SERVICE] Returning data");
 
     return caseStudies;
   } catch (error) {

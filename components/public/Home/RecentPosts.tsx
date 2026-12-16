@@ -25,30 +25,32 @@ const RecentPosts = () => {
   const [posts, setPosts] = useState<CaseStudy[]>([]);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    const fetchCaseStudies = async () => {
-      try {
-        const res = await fetch("/api/caseStudy/homecasestudy");
+ useEffect(() => {
+  const fetchCaseStudies = async () => {
+    try {
+      const res = await fetch("/api/caseStudy/homecasestudy");
 
-        if (!res.ok) {
-          throw new Error("Failed to fetch case studies");
-        }
+      if (!res.ok) {
+        const error = await res.text();
 
-        const result = await res.json();
-        // console.log(result);
-
-        // If your API returns { success: true, data: [...] }
-        setPosts(result.caseStudies || []);
-      } catch (error) {
-        console.error(error);
-      } finally {
-        setLoading(false);
+        throw new Error(
+          `Failed to fetch case studies (${res.status}): ${error}`
+        );
       }
-    };
 
-    fetchCaseStudies();
-  }, []);
+      const result = await res.json();
 
+      setPosts(result.caseStudies || []);
+    } catch (error) {
+      console.error("Fetch Case Studies Error:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  fetchCaseStudies();
+}, []);
+  
   useEffect(() => {
     const getCardsPerView = () => {
       if (window.innerWidth < 640) return 1; // mobile

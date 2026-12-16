@@ -106,7 +106,11 @@ export async function getCaseStudyController() {
 
 export async function getHomeCaseStudiesController() {
   try {
+
+    // console.log("[CONTROLLER] Calling cached service");
     const caseStudies = await getHomeCaseStudiesService();
+
+    // console.log("[CONTROLLER] Data received successfully");
 
     return {
       success: true,
