@@ -16,6 +16,7 @@ import {
 } from "../types/categoryType";
 import { cacheLife, cacheTag, revalidateTag } from "next/cache";
 import { getPublicCategoryModel } from "../models/categoryModel";
+import { invalidateCategoryCache } from "../lib/cacheInvalidation";
 
 export async function createCategoryService(category: CreateCategoryType) {
   try {
@@ -66,7 +67,7 @@ export async function createCategoryService(category: CreateCategoryType) {
       image: imagePath as any,
     });
 
-    revalidateTag("public-categories", { expire: 0 });
+    invalidateCategoryCache();
 
     return result;
   } catch (error) {
@@ -74,7 +75,6 @@ export async function createCategoryService(category: CreateCategoryType) {
     throw error;
   }
 }
-
 
 // this getAll is for Admin panel
 export async function getAllCategoryService() {
@@ -86,7 +86,6 @@ export async function getAllCategoryService() {
     throw error;
   }
 }
-
 
 // this getPublic is for public page
 export async function getPublicCategoryService() {
@@ -125,6 +124,15 @@ export async function getSingleCategoryService(id: number) {
 }
 
 export async function getCategoryBySlugService(slug: string) {
+  "use cache: remote";
+
+  cacheLife("hours");
+
+  cacheTag("category-by-slug");
+  cacheTag(`category-by-slug-${slug}`);
+
+  console.log("[SERVICE] Fetching category:", slug);
+
   try {
     const category = await getCategoryBySlug(slug);
 
@@ -203,7 +211,7 @@ export async function updateCategoryService(
       updatedBy,
     );
 
-    revalidateTag("public-categories", { expire: 0 });
+    invalidateCategoryCache();
 
     // Delete old image only after database update succeeds
     if (category.image instanceof File && category.image.size > 0 && oldImage) {
@@ -234,7 +242,7 @@ export async function updateCategoryStatusService(
 
     const result = await updateCategoryStatusModel(id, status);
 
-    revalidateTag("public-categories", { expire: 0 });
+    invalidateCategoryCache();
 
     return result;
   } catch (error) {
@@ -255,7 +263,7 @@ export async function deleteCategoryService(id: number) {
 
     const result = await deleteCategoryModel(id);
 
-    revalidateTag("public-categories", { expire: 0 });
+    invalidateCategoryCache();
 
     // Delete image after database record is deleted
     if (imagePath) {

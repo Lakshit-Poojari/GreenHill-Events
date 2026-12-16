@@ -25,21 +25,6 @@ export async function createCategoryController(category: CreateCategoryType) {
   }
 }
 
-export async function updateCategoryController(
-  id: number,
-  category: UpdateCategoryType,
-  updatedBy: number,
-) {
-  try {
-    const result = await updateCategoryService(id, category, updatedBy);
-
-    return result;
-  } catch (error) {
-    console.error("Create Category Controller Error", error);
-    throw error;
-  }
-}
-
 export async function getAllCategoryController() {
   try {
     const result = await getAllCategoryService();
@@ -71,13 +56,30 @@ export async function getSingleCategoryController(id: number) {
   }
 }
 
-export async function deleteCategoryController(id: number) {
+export async function getCategoryBySlugController(slug: string) {
   try {
-    const result = await deleteCategoryService(id);
+    return await getCategoryBySlugService(slug);
+  } catch (error) {
+    console.error("Get Category By Slug Controller Error:", error);
+
+    return {
+      success: false,
+      message: "Internal server error.",
+    };
+  }
+}
+
+export async function updateCategoryController(
+  id: number,
+  category: UpdateCategoryType,
+  updatedBy: number,
+) {
+  try {
+    const result = await updateCategoryService(id, category, updatedBy);
 
     return result;
   } catch (error) {
-    console.error("Delete Category Controller Error", error);
+    console.error("Create Category Controller Error", error);
     throw error;
   }
 }
@@ -94,15 +96,13 @@ export async function updateCategoryStatusController(
   }
 }
 
-export async function getCategoryBySlugController(slug: string) {
+export async function deleteCategoryController(id: number) {
   try {
-    return await getCategoryBySlugService(slug);
-  } catch (error) {
-    console.error("Get Category By Slug Controller Error:", error);
+    const result = await deleteCategoryService(id);
 
-    return {
-      success: false,
-      message: "Internal server error.",
-    };
+    return result;
+  } catch (error) {
+    console.error("Delete Category Controller Error", error);
+    throw error;
   }
 }

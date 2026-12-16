@@ -206,7 +206,10 @@ export async function deleteCategoryModel(id: number) {
 export async function getCategoryBySlug(slug: string) {
   try {
     const [result] = await db.query<RowDataPacket[]>(
-      `SELECT * FROM categories WHERE slug=?`,
+      `SELECT * FROM categories
+       WHERE slug = ?
+       AND status = 'ACTIVE'
+       AND has_details = 1`,
       [slug],
     );
     return result;
