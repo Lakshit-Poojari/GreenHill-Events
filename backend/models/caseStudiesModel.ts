@@ -189,6 +189,7 @@ export async function getCaseStudiesBySlug(slug: string) {
 export async function getHomeCaseStudiesModel() {
   try {
     // console.log("[MODEL] Starting database query");
+    console.log("[DB] Executing MySQL query");
 
     const [rows] = await db.query<CaseStudyRow[]>(
       `SELECT

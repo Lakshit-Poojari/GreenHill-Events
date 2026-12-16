@@ -1,3 +1,4 @@
+import { invalidateCaseStudyCache } from "../lib/cacheInvalidation";
 import { deleteImage } from "../lib/deleteImage";
 import { uploadImage } from "../lib/uploadImage";
 import {
@@ -16,7 +17,7 @@ import {
   UpdateCaseStudy,
   UpdateCaseStudyDB,
 } from "../types/caseStudies";
-import { cacheLife, cacheTag, revalidateTag, } from "next/cache";
+import { cacheLife, cacheTag, revalidateTag } from "next/cache";
 
 export async function createCaseStudiesService(caseStudies: CreateCaseStudy) {
   try {
@@ -59,11 +60,82 @@ export async function createCaseStudiesService(caseStudies: CreateCaseStudy) {
       image: imagePath,
     });
 
-    revalidateTag("home-case-studies", { expire: 0 });
+    invalidateCaseStudyCache();
 
     return result;
   } catch (error) {
     console.error("Create case Study service error", error);
+    throw error;
+  }
+}
+
+export async function getCaseStudyBySlugService(slug: string) {
+  const result = await getCaseStudiesBySlug(slug);
+
+  if (!result || result.length === 0) {
+    return null;
+  }
+
+  return result[0];
+}
+
+export async function getHomeCaseStudiesService() {
+  "use cache";
+
+  cacheLife("hours");
+  cacheTag("home-case-studies");
+  console.log("[SERVICE] Cached function executing");
+
+  try {
+    // console.log("[DB] Fetching home case studies");
+    // console.log("[SERVICE] Execution started");
+
+    const caseStudies = await getHomeCaseStudiesModel();
+
+    // console.log("[SERVICE] Database query completed");
+    // console.log("[SERVICE] Total records:", caseStudies.length);
+    // console.log("[SERVICE] Returning data");
+
+    return caseStudies;
+  } catch (error) {
+    console.error("Get home case studies service error", error);
+    throw error;
+  }
+}
+
+export async function getBlogCaseStudiesService() {
+  try {
+    const caseStudies = await getBlogCaseStudiesModel();
+
+    return caseStudies;
+  } catch (error) {
+    console.error("Get home case studies service error", error);
+    throw error;
+  }
+}
+
+export async function getCaseStudyService() {
+  "use cache";
+
+  cacheLife("hours");
+  cacheTag("public-case-studies");
+
+  try {
+    const caseStudies = await getCaseStudyPageModel();
+
+    return caseStudies;
+  } catch (error) {
+    console.error("Get home case studies service error", error);
+    throw error;
+  }
+}
+
+export async function getAllCaseStudiesService() {
+  try {
+    const result = await getAllCaseStudyModel();
+    return result;
+  } catch (error) {
+    console.error("Get all case Study service error", error);
     throw error;
   }
 }
@@ -136,7 +208,7 @@ export async function updateCaseStudiesService(
 
     const result = await updateCaseStudyModel(id, data);
 
-    revalidateTag("home-case-studies", { expire: 0 });
+    invalidateCaseStudyCache();
 
     // Delete old image after database update succeeds
     if (
@@ -150,16 +222,6 @@ export async function updateCaseStudiesService(
     return result;
   } catch (error) {
     console.error("Update Case Study Service Error", error);
-    throw error;
-  }
-}
-
-export async function getAllCaseStudiesService() {
-  try {
-    const result = await getAllCaseStudyModel();
-    return result;
-  } catch (error) {
-    console.error("Get all case Study service error", error);
     throw error;
   }
 }
@@ -187,7 +249,7 @@ export async function deleteCaseStudiesService(id: number) {
 
     const result = await deleteCaseStudyModel(id);
 
-    revalidateTag("home-case-studies", { expire: 0 });
+    invalidateCaseStudyCache();
 
     // Delete image after database record is deleted
     if (imagePath) {
@@ -197,62 +259,6 @@ export async function deleteCaseStudiesService(id: number) {
     return result;
   } catch (error) {
     console.error("Delete case Study service error", error);
-    throw error;
-  }
-}
-
-export async function getCaseStudyBySlugService(slug: string) {
-  const result = await getCaseStudiesBySlug(slug);
-
-  if (!result || result.length === 0) {
-    return null;
-  }
-
-  return result[0];
-}
-
-export async function getHomeCaseStudiesService() {
-
-  "use cache";
-
-  cacheLife("hours");
-  cacheTag("home-case-studies");
-
-  try {
-    // console.log("[DB] Fetching home case studies");
-    // console.log("[SERVICE] Execution started");
-
-    const caseStudies = await getHomeCaseStudiesModel();
-
-    // console.log("[SERVICE] Database query completed");
-    // console.log("[SERVICE] Total records:", caseStudies.length);
-    // console.log("[SERVICE] Returning data");
-
-    return caseStudies;
-  } catch (error) {
-    console.error("Get home case studies service error", error);
-    throw error;
-  }
-}
-
-export async function getBlogCaseStudiesService() {
-  try {
-    const caseStudies = await getBlogCaseStudiesModel();
-
-    return caseStudies;
-  } catch (error) {
-    console.error("Get home case studies service error", error);
-    throw error;
-  }
-}
-
-export async function getCaseStudyService() {
-  try {
-    const caseStudies = await getCaseStudyPageModel();
-
-    return caseStudies;
-  } catch (error) {
-    console.error("Get home case studies service error", error);
     throw error;
   }
 }

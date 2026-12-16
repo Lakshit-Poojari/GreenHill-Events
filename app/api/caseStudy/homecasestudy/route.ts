@@ -4,6 +4,7 @@ import { getHomeCaseStudiesController } from "@/backend/controllers/caseStudyCon
 export async function GET() {
 
   await connection();
+  console.log("[API] Home case studies requested");
   try {
     const result = await getHomeCaseStudiesController();
 
