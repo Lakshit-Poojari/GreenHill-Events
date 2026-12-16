@@ -1,7 +1,8 @@
 import { getPublicCategoryController } from "@/backend/controllers/categoryController";
-import { NextResponse } from "next/server";
+import { NextResponse, connection } from "next/server";
 
 export async function GET() {
+  await connection();
   try {
     const category = await getPublicCategoryController();
 
