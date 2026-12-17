@@ -20,7 +20,7 @@ const EntertainmentAccordian = ({ setOpen }: EntertainmentAccordianProps) => {
   useEffect(() => {
     const fetchCategories = async () => {
       try {
-        const res = await fetch("/api/categories");
+        const res = await fetch("/api/categories/public");
         const data = await res.json();
 
         if (data.success) {

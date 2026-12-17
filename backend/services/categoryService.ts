@@ -94,6 +94,8 @@ export async function getPublicCategoryService() {
   cacheLife("hours");
   cacheTag("public-categories");
 
+  console.log("[CACHE] Public categories cached function executing");
+
   try {
     const result = await getPublicCategoryModel();
 
