@@ -131,7 +131,7 @@ export async function getCategoryBySlugService(slug: string) {
   cacheTag("category-by-slug");
   cacheTag(`category-by-slug-${slug}`);
 
-  console.log("[SERVICE] Fetching category:", slug);
+  console.log("[SERVICE] Fetching category cached function executing:", slug);
 
   try {
     const category = await getCategoryBySlug(slug);

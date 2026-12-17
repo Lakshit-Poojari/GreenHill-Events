@@ -204,7 +204,7 @@ export async function updateOfferingStatusService(
 export async function getOfferingsByCategorySlugService(slug: string) {
   try {
     const offerings = await getOfferingsByCategorySlugModel(slug);
-    console.log(offerings);
+    // console.log(offerings);
     return {
       success: true,
       offerings,
