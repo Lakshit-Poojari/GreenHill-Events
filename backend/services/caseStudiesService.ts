@@ -19,6 +19,8 @@ import {
 } from "../types/caseStudies";
 import { cacheLife, cacheTag, revalidateTag } from "next/cache";
 
+
+
 export async function createCaseStudiesService(caseStudies: CreateCaseStudy) {
   try {
     if (!caseStudies.title) {
@@ -84,7 +86,7 @@ export async function getHomeCaseStudiesService() {
 
   cacheLife("hours");
   cacheTag("home-case-studies");
-  console.log("[SERVICE] Cached function executing");
+  console.log("[CACHE] Home Case Studies Cached function executing");
 
   try {
     // console.log("[DB] Fetching home case studies");
@@ -119,6 +121,8 @@ export async function getCaseStudyService() {
 
   cacheLife("hours");
   cacheTag("public-case-studies");
+
+  console.log("[CACHE]  Case Studies page Cached function executing");
 
   try {
     const caseStudies = await getCaseStudyPageModel();

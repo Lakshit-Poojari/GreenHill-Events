@@ -18,6 +18,8 @@ import { cacheLife, cacheTag, revalidateTag } from "next/cache";
 import { getPublicCategoryModel } from "../models/categoryModel";
 import { invalidateCategoryCache } from "../lib/cacheInvalidation";
 
+
+
 export async function createCategoryService(category: CreateCategoryType) {
   try {
     const slugSource = category.menu_name || category.category_name;
@@ -133,7 +135,7 @@ export async function getCategoryBySlugService(slug: string) {
   cacheTag("category-by-slug");
   cacheTag(`category-by-slug-${slug}`);
 
-  console.log("[SERVICE] Fetching category cached function executing:", slug);
+  console.log("[CACHE] Fetching category cached function executing:", slug);
 
   try {
     const category = await getCategoryBySlug(slug);
