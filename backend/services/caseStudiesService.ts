@@ -19,8 +19,6 @@ import {
 } from "../types/caseStudies";
 import { cacheLife, cacheTag, revalidateTag } from "next/cache";
 
-
-
 export async function createCaseStudiesService(caseStudies: CreateCaseStudy) {
   try {
     if (!caseStudies.title) {
@@ -106,6 +104,12 @@ export async function getHomeCaseStudiesService() {
 }
 
 export async function getBlogCaseStudiesService() {
+  "use cache: remote";
+  cacheLife("hours");
+  cacheTag("blog-case-studies");
+
+  console.log("[CACHE] blog Case Studies Cached function executing");
+
   try {
     const caseStudies = await getBlogCaseStudiesModel();
 

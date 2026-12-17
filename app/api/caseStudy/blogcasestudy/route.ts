@@ -1,7 +1,8 @@
-import { NextResponse } from "next/server";
+import { connection, NextResponse } from "next/server";
 import { getBlogCaseStudiesController } from "@/backend/controllers/caseStudyController";
 
 export async function GET() {
+  await connection();
   try {
     const result = await getBlogCaseStudiesController();
 
