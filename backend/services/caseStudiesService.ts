@@ -17,7 +17,7 @@ import {
   UpdateCaseStudy,
   UpdateCaseStudyDB,
 } from "../types/caseStudies";
-import { cacheLife, cacheTag, revalidateTag } from "next/cache";
+import { cacheLife, cacheTag } from "next/cache";
 
 export async function createCaseStudiesService(caseStudies: CreateCaseStudy) {
   try {

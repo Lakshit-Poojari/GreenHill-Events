@@ -14,7 +14,7 @@ import {
   CreateCategoryType,
   UpdateCategoryType,
 } from "../types/categoryType";
-import { cacheLife, cacheTag, revalidateTag } from "next/cache";
+import { cacheLife, cacheTag } from "next/cache";
 import { getPublicCategoryModel } from "../models/categoryModel";
 import { invalidateCategoryCache } from "../lib/cacheInvalidation";
 
