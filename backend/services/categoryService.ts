@@ -93,7 +93,7 @@ export async function getAllCategoryService() {
 export async function getPublicCategoryService() {
   "use cache: remote";
 
-  cacheLife("hours");
+  cacheLife("days");
   cacheTag("public-categories");
 
   console.log("[CACHE] Public categories cached function executing");
@@ -130,7 +130,7 @@ export async function getSingleCategoryService(id: number) {
 export async function getCategoryBySlugService(slug: string) {
   "use cache: remote";
 
-  cacheLife("hours");
+  cacheLife("days");
 
   cacheTag("category-by-slug");
   cacheTag(`category-by-slug-${slug}`);

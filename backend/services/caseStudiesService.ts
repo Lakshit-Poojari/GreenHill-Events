@@ -82,7 +82,7 @@ export async function getCaseStudyBySlugService(slug: string) {
 export async function getHomeCaseStudiesService() {
   "use cache: remote";
 
-  cacheLife("hours");
+  cacheLife("days");
   cacheTag("home-case-studies");
   console.log("[CACHE] Home Case Studies Cached function executing");
 
@@ -105,7 +105,7 @@ export async function getHomeCaseStudiesService() {
 
 export async function getBlogCaseStudiesService() {
   "use cache: remote";
-  cacheLife("hours");
+  cacheLife("days");
   cacheTag("blog-case-studies");
 
   console.log("[CACHE] blog Case Studies Cached function executing");
@@ -123,7 +123,7 @@ export async function getBlogCaseStudiesService() {
 export async function getCaseStudyService() {
   "use cache: remote";
 
-  cacheLife("hours");
+  cacheLife("days");
   cacheTag("public-case-studies");
 
   console.log("[CACHE]  Case Studies page Cached function executing");
