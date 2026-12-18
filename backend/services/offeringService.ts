@@ -4,6 +4,7 @@ import {
   getAllOfferingModel,
   getOfferingBySlugModel,
   getOfferingsByCategorySlugModel,
+  getPublicOfferingBySlugModel,
   getSingleOfferingModel,
   updateOfferingModel,
   updateOfferingStatusModel,
@@ -15,6 +16,8 @@ import {
 } from "../types/offeringType";
 import { deleteImage } from "../lib/deleteImage";
 import { uploadImage } from "../lib/uploadImage";
+import { cacheLife, cacheTag } from "next/cache";
+import { invalidateOfferingCache } from "../lib/cacheInvalidation";
 
 export async function createOfferingService(
   offering: CreateOffering,
@@ -40,18 +43,22 @@ export async function createOfferingService(
 
     const existingOffering = await getOfferingBySlugModel(slug);
 
-    if (existingOffering) {
+    if (existingOffering?.length > 0) {
       throw new Error("Offering already exists.");
     }
 
     const imagePath = await uploadImage(offering.image_path, "offerings");
 
-    return await createOfferingModel({
+    const result = await createOfferingModel({
       ...offering,
       slug,
       created_by: createdBy,
       image_path: imagePath,
     });
+
+    invalidateOfferingCache();
+
+    return result;
   } catch (error) {
     console.error("Error in Create Offering Service", error);
     throw error;
@@ -112,6 +119,8 @@ export async function updateOfferingService(
       updatedBy,
     );
 
+    invalidateOfferingCache();
+
     // Delete old image after database update succeeds
     if (
       offering.image_path instanceof File &&
@@ -160,6 +169,8 @@ export async function deleteOfferingService(id: number) {
 
     const result = await deleteOfferingModel(id);
 
+    invalidateOfferingCache();
+
     // Delete image after database record is deleted
     if (imagePath) {
       await deleteImage(imagePath);
@@ -190,11 +201,15 @@ export async function updateOfferingStatusService(
 
     const existingOffering = await getSingleOfferingModel(id);
 
-    if (!existingOffering) {
+    if (!existingOffering || existingOffering.length === 0) {
       throw new Error("Offering not found");
     }
 
-    return await updateOfferingStatusModel(id, status);
+    const result = await updateOfferingStatusModel(id, status);
+
+    invalidateOfferingCache();
+
+    return result;
   } catch (error) {
     console.error("Update Offering Status Service Error:", error);
     throw error;
@@ -202,9 +217,15 @@ export async function updateOfferingStatusService(
 }
 
 export async function getOfferingsByCategorySlugService(slug: string) {
+  "use cache: remote";
+
+  cacheLife("days");
+  cacheTag("offering-categories-by-slug");
+
+  console.log("[CACHE] offering categories by slug cached function executing");
   try {
     const offerings = await getOfferingsByCategorySlugModel(slug);
-    // console.log(offerings);
+    //  console.log("hello",offerings);
     return {
       success: true,
       offerings,
@@ -220,8 +241,15 @@ export async function getOfferingsByCategorySlugService(slug: string) {
 }
 
 export async function getOfferingBySlugService(slug: string) {
+  "use cache: remote";
+
+  cacheLife("days");
+  cacheTag("offering-by-slug");
+
+  console.log(`[CACHE MISS / REVALIDATION] Fetching performer: ${slug}`);
+
   try {
-    const offering = await getOfferingBySlugModel(slug);
+    const offering = await getPublicOfferingBySlugModel(slug);
 
     if (!offering) {
       return {

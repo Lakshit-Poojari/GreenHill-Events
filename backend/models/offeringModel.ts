@@ -205,6 +205,8 @@ export async function getOfferingsByCategorySlugModel(slug: string) {
         ON oc.category_id = c.id
       WHERE
         c.slug = ?
+        AND c.status = 'ACTIVE'
+        AND oc.status = 'ACTIVE'
         AND o.status = 'ACTIVE'
       ORDER BY o.id ASC
       `,
@@ -213,6 +215,34 @@ export async function getOfferingsByCategorySlugModel(slug: string) {
 
     return rows;
   } catch (error) {
+    throw error;
+  }
+}
+
+
+export async function getPublicOfferingBySlugModel(slug: string) {
+  try {
+    const [rows] = await db.query<(Offering & RowDataPacket)[]>(
+      `
+      SELECT o.*
+      FROM offerings o
+      INNER JOIN offering_categories oc
+        ON o.offering_category_id = oc.id
+      INNER JOIN categories c
+        ON oc.category_id = c.id
+      WHERE
+        o.slug = ?
+        AND o.status = 'ACTIVE'
+        AND oc.status = 'ACTIVE'
+        AND c.status = 'ACTIVE'
+      LIMIT 1
+      `,
+      [slug],
+    );
+
+    return rows.length > 0 ? rows[0] : null;
+  } catch (error) {
+    console.error("Error in Get Public Offering By Slug Model", error);
     throw error;
   }
 }

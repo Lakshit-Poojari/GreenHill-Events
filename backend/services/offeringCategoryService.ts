@@ -1,3 +1,4 @@
+import { invalidateOfferingCache } from "../lib/cacheInvalidation";
 import {
   createOfferingCategoryModel,
   deleteOfferingCategoryModel,
@@ -40,6 +41,8 @@ export async function createOfferingCategoryService(
     }
     category.slug = slug;
     const result = await createOfferingCategoryModel(category, createdby);
+
+    invalidateOfferingCache();
 
     return result;
   } catch (error) {
@@ -99,6 +102,10 @@ export async function updateOfferingCategoryService(
     }
     const result = await UpdateOfferingCategoryModel(id, category, updatedBy);
 
+    invalidateOfferingCache();
+
+    return result;
+
     return result;
   } catch (error) {
     console.error("Error in Update Offering Category Model", error);
@@ -130,6 +137,10 @@ export async function deleteOfferingCategoryService(id: number) {
   try {
     const result = await deleteOfferingCategoryModel(id);
 
+    invalidateOfferingCache();
+
+    return result;
+
     return result;
   } catch (error: any) {
     console.error("Delete Offering Category Service Error:", error);
@@ -159,7 +170,11 @@ export async function updateOfferingCategoryStatusService(
       throw new Error("Offering Category not found");
     }
 
-    return await updateOfferingCategoryStatusModel(id, status);
+    const result = await updateOfferingCategoryStatusModel(id, status);
+
+    invalidateOfferingCache();
+
+    return result;
   } catch (error) {
     console.error("Update Offering Category Status Service Error:", error);
     throw error;
