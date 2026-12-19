@@ -4,16 +4,51 @@ import React from "react";
 const DryHire = () => {
   return (
     <>
-      <div className="text-center mx-4 sm:mx-6 md:mx-10 lg:mx-16 xl:mx-16.25 py-6  text-[#C9AC8C]">
-        <p className="font-['Cormorant_Garamond'] italic font-bold text-[27.2px] tracking-[4.08px]">
-          Dry Hire.
-        </p>
-        <p className="text-justify italic text-[20.4px] leading-6 tracking-[0.6px] font-['Cormorant_Garamond']">
-          Our stylish horse boxes are also available to dry hire. We simply
-          provide the horse box and you or the venue can supply the
-          refreshments. We will deliver it safely and collect it from your
-          desired location.
-        </p>
+      <div className="text-center mx-4 sm:mx-6 md:mx-10 lg:mx-16 xl:mx-16.25 py-6 ">
+        
+<div className="group text-[#C9AC8C]">
+  {/* Heading */}
+  <p
+    className="
+      font-['Cormorant_Garamond']
+      italic font-bold text-[27.2px]
+      tracking-[4.08px]
+      transition-colors duration-500
+      group-hover:text-[#E2C7A8]
+    "
+  >
+    Dry Hire.
+  </p>
+
+  {/* Animated Decorative Accent */}
+  <div
+    aria-hidden="true"
+    className="
+      mt-2 mb-4 h-px w-12 rounded-full
+      bg-[#C9AC8C]/60
+      transition-all duration-500 ease-out
+      group-hover:w-20
+      group-hover:bg-[#C9AC8C]
+      motion-reduce:transition-none
+    "
+  />
+
+  {/* Description */}
+  <p
+    className="
+      text-justify italic text-[20.4px]
+      leading-6 tracking-[0.6px]
+      font-['Cormorant_Garamond']
+      text-[#E5DED6]
+    "
+  >
+    Our stylish horse boxes are also available to dry hire. We simply
+    provide the horse box and you or the venue can supply the
+    refreshments. We will deliver it safely and collect it from your
+    desired location.
+  </p>
+</div>
+
         <div>
           <Link href="/contact-us">
             <button
